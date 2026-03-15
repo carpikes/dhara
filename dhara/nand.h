@@ -21,6 +21,10 @@
 #include <stddef.h>
 #include "error.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* Each page in a NAND device is indexed, starting at 0. It's required
  * that there be a power-of-two number of pages in a eraseblock, so you can
  * view a page number is being a concatenation (in binary) of a block
@@ -101,5 +105,9 @@ int dhara_nand_read(const struct dhara_nand *n, dhara_page_t p,
 int dhara_nand_copy(const struct dhara_nand *n,
 		    dhara_page_t src, dhara_page_t dst,
 		    dhara_error_t *err);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif
